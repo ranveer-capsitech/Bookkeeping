@@ -247,7 +247,6 @@ class Login(unittest.TestCase):
         time.sleep(.2)
 
 
-
         client_section.Send_Button()
         time.sleep(.2)
 
