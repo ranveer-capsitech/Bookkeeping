@@ -134,7 +134,15 @@ class Vat:
         self.e_sign = (By.XPATH, "//div[contains(@class,'actions')]//button[.//span[normalize-space()='E-Sign']]")
 
         #self.send_mail = (By.XPATH, "//div[contains(@class,'actions')]//button[.//span[normalize-space()='Send mail']]")
-        self.send_mail = (By.XPATH, "//span[normalize-space()='Send email again']/ancestor::button[1]")
+
+
+        self.send_option_email = (By.XPATH, "//span[@data-automationid='splitbuttonprimary']/parent::button[@title='Send options']")
+
+
+
+        # self.send_mail = (By.XPATH, "//span[normalize-space()='Send email again']/ancestor::button[1]")
+
+        self.send_mail = (By.XPATH, "//span[normalize-space()='Send Email']/ancestor::button[1]")
 
         self.send = (By.XPATH, "//span[normalize-space()='Send']/ancestor::button[1]")
 
@@ -1738,6 +1746,63 @@ class Vat:
         except Exception as e:
             print(f"Error on Edit button click: {e}")
             raise
+
+    def Click_email_options(self):
+        try:
+            wait = WebDriverWait(self.driver, 30)
+
+            # Step 1: Wait for E-Signature notification
+            wait.until(
+                EC.visibility_of_element_located(
+                    (
+                        By.XPATH,
+                        "//*[@role='region' and contains(., 'E-Signature')]"
+                    )
+                )
+            )
+
+            print("E-Signature notification displayed successfully.")
+
+            # Step 2: Locate Send Options button
+            email_options = wait.until(
+                EC.element_to_be_clickable(self.send_option_email)
+            )
+
+            # Step 3: Click immediately
+            email_options.click()
+
+            print("Email options dropdown clicked successfully.")
+
+        except TimeoutException:
+            print("Timeout: Send Options button was not found or clickable.")
+            print("Current URL:", self.driver.current_url)
+
+            buttons = self.driver.find_elements(
+                By.XPATH,
+                "//button[@title='Send options']"
+            )
+
+            print("Send Options buttons found:", len(buttons))
+
+            self.driver.save_screenshot("send_options_error.png")
+            raise
+
+        except Exception as e:
+            print(f"Error clicking Email Options dropdown: {e}")
+            raise
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
     def Send_mail(self):

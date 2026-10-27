@@ -236,6 +236,8 @@ class Login(unittest.TestCase):
         time.sleep(.2)
         client_section.Submit()
         time.sleep(.2)
+
+
         client_section.Back_Button_For_Verify()
         time.sleep(.2)
 
@@ -276,10 +278,15 @@ class Login(unittest.TestCase):
         client_section.E_Sign()
         time.sleep(.2)
 
+
+        print("111111111111111111111111111111111111111111111111111")
+
         #--- Again go for click on pending
 
         client_section.Click_Pending()
         time.sleep(.2)
+
+        print("222222222222222211111111111111111111111111111")
 
 
         ## client_section.Back_Button_For_Verify()#
@@ -296,6 +303,8 @@ class Login(unittest.TestCase):
         client_section.Submit()
         time.sleep(.2)
 
+        # print("3333333333333333331111111111111111111111")
+
         ## client_section.Back_Button_For_Verify()#
        # # time.sleep(.2)#
        # # client_section.Click_First_Edit_Button()#
@@ -304,14 +313,24 @@ class Login(unittest.TestCase):
 
         #----------------------------------------------------------------------------------------------------------------
 
+        client_section.Click_email_options()
+        time.sleep(.2)
+
         client_section.Send_mail()
         time.sleep(.2)
+
+        # print("444444444444444444444441111111111111111111111")
+
         client_section.Mail_Form()
         time.sleep(.2)
+
+        # print("55555555555555551111111111111111111111")
 
 
         client_section.Click_Review_Mail_New_Tab()
         time.sleep(4)
+
+        # print("66666666666666666661111111111111111111111")
 
         client_section.Click_Get_OTP()
         time.sleep(.2)
