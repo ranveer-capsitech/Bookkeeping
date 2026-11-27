@@ -178,6 +178,7 @@ class Journals:
             self.wait_for_loader_to_disappear()
             self.wait_for_overlay_to_disappear()
 
+
             journals_menu = wait.until(
                 EC.presence_of_element_located(
                     self.journals_menu

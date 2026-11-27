@@ -23,6 +23,8 @@ class loginPage:
         self.click_bookkeeping_section = (By.XPATH, "(//span[normalize-space()='Bookkeeping'])[1]")
 
 
+
+
          # Methods to use for login
     def enter_username(self, username):
         WebDriverWait(self.driver, 30).until(

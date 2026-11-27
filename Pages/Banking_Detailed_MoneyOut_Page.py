@@ -1061,15 +1061,53 @@ class Banking_detailed_explaination:
 
 
 
+    # def Manually_Click_Here(self):
+    #     try:
+    #         click_here = WebDriverWait(self.driver, 30).until(EC.element_to_be_clickable(self.entering_manually_click_here))
+    #         time.sleep(.2)
+    #         click_here.click()
+    #         print("Click on add here link successfully....!!")
+    #     except Exception as e:
+    #         print(f"Error: {e}")
+    #         time.sleep(.2)
+
+
+
+
+
+
     def Manually_Click_Here(self):
-        try:
-            click_here = WebDriverWait(self.driver, 30).until(EC.element_to_be_clickable(self.entering_manually_click_here))
-            time.sleep(.2)
-            click_here.click()
-            print("Click on add here link successfully....!!")
-        except Exception as e:
-            print(f"Error: {e}")
-            time.sleep(.2)
+        wait = WebDriverWait(self.driver, 30)
+
+        # Wait for bank details to load
+        wait.until(
+            EC.invisibility_of_element_located((
+                By.XPATH,
+                "//*[contains(text(), 'Loading bank details')]"
+            ))
+        )
+
+        # Find the 'here' link associated with manual transactions
+        manual_button = wait.until(
+            EC.element_to_be_clickable((
+                By.XPATH,
+                "//*[contains(translate(normalize-space(.), "
+                "'ABCDEFGHIJKLMNOPQRSTUVWXYZ', "
+                "'abcdefghijklmnopqrstuvwxyz'), 'manual')]"
+                "//button[normalize-space()='here']"
+            ))
+        )
+
+        manual_button.click()
+        print("Manual transaction option clicked successfully.")
+
+
+
+
+
+
+
+
 
     def Click_On_Bank_URl(self):
         try:

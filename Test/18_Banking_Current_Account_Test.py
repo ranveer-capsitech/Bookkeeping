@@ -136,7 +136,7 @@ class Login(unittest.TestCase):
 
 
         client_section.Click_Checkbox_Single_Element()
-        time.sleep(.2)
+        time.sleep(0.2)
 
 
         client_section.Click_Explain_1st()
@@ -151,7 +151,6 @@ class Login(unittest.TestCase):
         time.sleep(1)
         client_section.Click_With_All_Recommendation()
         time.sleep(1)
-
 
 
         client_section.Click_1st_Check_Box_Of_Similar_Transaction()

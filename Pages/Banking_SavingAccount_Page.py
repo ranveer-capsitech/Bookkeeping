@@ -1661,17 +1661,42 @@ class Banking_Savings_account:
                 time.sleep(2)
 
     def Selected_All_Explain_Icon(self):
-            try:
-                all_explain_btn = WebDriverWait(self.driver, 40).until(
-                    EC.element_to_be_clickable(self.selected_all_explain_btn))
-                time.sleep(.2)
-                all_explain_btn.click()
-                time.sleep(.2)
-                print("Click on selected all explain button successfully.....!! ")
+            # try:
+            #     all_explain_btn = WebDriverWait(self.driver, 40).until(
+            #         EC.element_to_be_clickable(self.selected_all_explain_btn))
+            #     time.sleep(.2)
+            #     all_explain_btn.click()
+            #     time.sleep(.2)
+            #     print("Click on selected all explain button successfully.....!! ")
+            #
+            # except Exception as e:
+            #     print(f"Error: {e}")
+            #     time.sleep(2)
 
-            except Exception as e:
-                print(f"Error: {e}")
-                time.sleep(2)
+            wait = WebDriverWait(self.driver, 30)
+
+            # Wait until toast notification disappears
+            wait.until(
+                EC.invisibility_of_element_located((
+                    By.CSS_SELECTOR,
+                    "div.ao-toast[role='status']"
+                ))
+            )
+
+            # Click Explain all checked transactions
+            explain_button = wait.until(
+                EC.element_to_be_clickable((
+                    By.XPATH,
+                    "//button[@title='Explain all checked transactions']"
+                ))
+            )
+
+            explain_button.click()
+
+            print("Explain all checked transactions clicked successfully.")
+
+
+
 
     def Click_Cash_Coding(self):
         wait = WebDriverWait(
