@@ -2,6 +2,9 @@ import unittest
 import time
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
+import pyscreenrec
+from pathlib import Path
+from datetime import datetime
 
 
 from Pages.Reimbursements_Page import Reimbursement
@@ -27,6 +30,26 @@ class Login(unittest.TestCase):
 
         # Call login once setup is done
         cls.login()
+        # -------------------------------------
+
+    def setUp(self):
+            # Start recording after setUpClass login to avoid recording credentials.
+            project_dir = Path(__file__).resolve().parent.parent
+            recordings_dir = project_dir / "recordings"
+            recordings_dir.mkdir(parents=True, exist_ok=True)
+            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+            self.video_path = recordings_dir / f"{self._testMethodName}_{timestamp}.mp4"
+            self.recorder = pyscreenrec.ScreenRecorder()
+            self.recorder.start_recording(str(self.video_path), 10)
+            print(f"Recording started: {self.video_path}")
+
+    def tearDown(self):
+            # unittest calls this after a normally completed or failing test method.
+            if hasattr(self, "recorder"):
+                self.recorder.stop_recording()
+                print(f"Recording saved: {self.video_path}")
+
+    # -----------------------------------------------------
 
 
     @classmethod

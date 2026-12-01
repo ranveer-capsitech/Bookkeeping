@@ -207,7 +207,7 @@ class Banking_detailed_explaination:
 
         self.transfer_section = (
             By.XPATH,
-            "//button[@role='tab' and @data-content='Transfer']"
+            "//div[@role='tablist']//button[@role='tab' and @name='Transfer' and @data-content='Transfer']"
         )
 
         self.transfer_select_account_dropdown = (
@@ -2001,7 +2001,6 @@ class Banking_detailed_explaination:
 
 
 
-
     def Select_Transfer_Account_Dropdown(self, account_name="Monzo - Current"):
         try:
             wait = WebDriverWait(self.driver, 40)
@@ -2039,73 +2038,66 @@ class Banking_detailed_explaination:
             print(f"Error in Select_Transfer_Account_Dropdown: {type(e).__name__} - {e}")
             raise
 
-
-    # def Transfer_Submit_Button(self):
+    # def Select_Transfer_Account_Dropdown(self, account_name):
+    #     wait = WebDriverWait(self.driver, 30)
+    #
     #     try:
-    #         wait = WebDriverWait(self.driver, 40)
-    #
-    #         transfer_btn_locator = (
-    #             By.XPATH,
-    #             "//div[@role='tabpanel' and @aria-hidden='false']"
-    #             "//button[contains(@class,'ms-Button--primary') and .//span[normalize-space()='Transfer']]"
+    #         dropdown_xpath = (
+    #             "//label[normalize-space()='Select account']"
+    #             "/following::input[starts-with(@id,'react-select-')][1]"
+    #             "/ancestor::div[contains(@class,'rs-control')][1]"
     #         )
     #
-    #         for attempt in range(3):
-    #             try:
-    #                 transfer_btn = wait.until(
-    #                     EC.presence_of_element_located(transfer_btn_locator)
-    #                 )
-    #
-    #                 print("Transfer button displayed:", transfer_btn.is_displayed())
-    #                 print("Transfer button enabled:", transfer_btn.is_enabled())
-    #                 print("Transfer button disabled attr:", transfer_btn.get_attribute("disabled"))
-    #                 print("Transfer button text:", transfer_btn.text)
-    #
-    #                 self.driver.execute_script(
-    #                     "arguments[0].scrollIntoView({block:'center', inline:'center'});",
-    #                     transfer_btn
-    #                 )
-    #
-    #                 time.sleep(0.5)
-    #
-    #                 # Re-fetch after scroll
-    #                 transfer_btn = wait.until(
-    #                     EC.element_to_be_clickable(transfer_btn_locator)
-    #                 )
-    #
-    #                 self.driver.execute_script("arguments[0].click();", transfer_btn)
-    #
-    #                 print("Clicked on Transfer submit button successfully....!!")
-    #                 return
-    #
-    #             except StaleElementReferenceException:
-    #                 print(f"Stale element retry {attempt + 1}/3")
-    #                 time.sleep(1)
-    #
-    #         raise Exception("Unable to click Transfer submit button after retries")
-    #
-    #     except TimeoutException:
-    #         buttons = self.driver.find_elements(
-    #             By.XPATH,
-    #             "//button[.//span[normalize-space()='Transfer']]"
+    #         dropdown = wait.until(
+    #             EC.element_to_be_clickable((
+    #                 By.XPATH,
+    #                 dropdown_xpath
+    #             ))
     #         )
     #
-    #         print("Total Transfer buttons found:", len(buttons))
+    #         self.driver.execute_script(
+    #             "arguments[0].scrollIntoView({block:'center'});",
+    #             dropdown
+    #         )
     #
-    #         for i, btn in enumerate(buttons, start=1):
-    #             print(
-    #                 f"Button {i}: text='{btn.text}', "
-    #                 f"displayed={btn.is_displayed()}, "
-    #                 f"enabled={btn.is_enabled()}, "
-    #                 f"disabled={btn.get_attribute('disabled')}, "
-    #                 f"aria-disabled={btn.get_attribute('aria-disabled')}"
-    #             )
+    #         dropdown.click()
     #
-    #         raise
+    #         # Get the React Select input inside this dropdown
+    #         input_box = dropdown.find_element(
+    #             By.XPATH,
+    #             ".//input[@role='combobox']"
+    #         )
+    #
+    #         # Enter the account name
+    #         input_box.send_keys(account_name)
+    #
+    #         # Wait for matching option
+    #         account_option = wait.until(
+    #             EC.element_to_be_clickable((
+    #                 By.XPATH,
+    #                 "//*[@role='listbox']//*[@role='option']"
+    #                 "[normalize-space(.)=" +
+    #                 repr(account_name) + "]"
+    #             ))
+    #         )
+    #
+    #         account_option.click()
+    #
+    #         print(
+    #             f"Transfer account selected successfully: {account_name}"
+    #         )
     #
     #     except Exception as e:
-    #         print(f"Error in Transfer_Submit_Button: {type(e).__name__} - {e}")
+    #         print(
+    #             f"Error in Select_Transfer_Account_Dropdown: "
+    #             f"{type(e).__name__} - {e}"
+    #         )
+    #         self.driver.save_screenshot(
+    #             "transfer_account_error.png"
+    #         )
     #         raise
+
+
 
     def Transfer_Submit_Button(self):
 

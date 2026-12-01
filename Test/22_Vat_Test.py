@@ -1,5 +1,8 @@
 import unittest
 import time
+import pyscreenrec
+from pathlib import Path
+from datetime import datetime
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 
@@ -27,6 +30,26 @@ class Login(unittest.TestCase):
         # Call login once setup is done
         cls.login()
 
+#-------------------------------------
+
+    def setUp(self):
+        # Start recording after setUpClass login to avoid recording credentials.
+        project_dir = Path(__file__).resolve().parent.parent
+        recordings_dir = project_dir / "recordings"
+        recordings_dir.mkdir(parents=True, exist_ok=True)
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+        self.video_path = recordings_dir / f"{self._testMethodName}_{timestamp}.mp4"
+        self.recorder = pyscreenrec.ScreenRecorder()
+        self.recorder.start_recording(str(self.video_path), 10)
+        print(f"Recording started: {self.video_path}")
+
+    def tearDown(self):
+        # unittest calls this after a normally completed or failing test method.
+        if hasattr(self, "recorder"):
+            self.recorder.stop_recording()
+            print(f"Recording saved: {self.video_path}")
+
+#-----------------------------------------------------
 
     @classmethod
     def tearDownClass(cls):
@@ -279,14 +302,14 @@ class Login(unittest.TestCase):
         time.sleep(.2)
 
 
-        print("111111111111111111111111111111111111111111111111111")
+
 
         #--- Again go for click on pending
 
         client_section.Click_Pending()
         time.sleep(.2)
 
-        print("222222222222222211111111111111111111111111111")
+
 
 
         ## client_section.Back_Button_For_Verify()#
@@ -303,7 +326,7 @@ class Login(unittest.TestCase):
         client_section.Submit()
         time.sleep(.2)
 
-        # print("3333333333333333331111111111111111111111")
+
 
         ## client_section.Back_Button_For_Verify()#
        # # time.sleep(.2)#
@@ -319,18 +342,17 @@ class Login(unittest.TestCase):
         client_section.Send_mail()
         time.sleep(.2)
 
-        # print("444444444444444444444441111111111111111111111")
 
         client_section.Mail_Form()
         time.sleep(.2)
 
-        # print("55555555555555551111111111111111111111")
+
 
 
         client_section.Click_Review_Mail_New_Tab()
         time.sleep(4)
 
-        # print("66666666666666666661111111111111111111111")
+
 
         client_section.Click_Get_OTP()
         time.sleep(.2)
